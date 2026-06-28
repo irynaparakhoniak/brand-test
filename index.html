@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///D:/BLOG%20CLOUDE/Blog/mii-vizualnyi-kod.html -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мій Візуальний Код — тест Ірини Парахоняк</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Мій Візуальний Код — тест Ірини Парахоняк_files/css2" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --milk:    #F8F6F2;
+      --beige:   #E8DFD3;
+      --graphite:#2C2C2C;
+      --black:   #111111;
+      --accent:  #69050F;
+      --accent-soft: #F5ECEA;
+      --line:    #DDD7CD;
+      --muted:   #8A847A;
+      --white:   #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--milk);
+      color: var(--graphite);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* ══════════════════════════════════
+       COVER
+    ══════════════════════════════════ */
+    .cover {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 80px 24px 68px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: 'Visual Code';
+      font-family: 'Water Brush', cursive;
+      font-size: clamp(90px, 20vw, 200px);
+      color: var(--beige);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-6deg);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .cover-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(52px, 10vw, 88px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .cover-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 28px auto;
+      position: relative;
+    }
+    .cover-rule::before,
+    .cover-rule::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: var(--line);
+    }
+    .cover-rule-glyph {
+      font-family: 'Water Brush', cursive;
+      font-size: 22px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .cover-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      max-width: 400px;
+      margin: 0 auto;
+      line-height: 1.9;
+      position: relative;
+    }
+
+    /* ══════════════════════════════════
+       INTRO
+    ══════════════════════════════════ */
+    .intro {
+      max-width: 580px;
+      margin: 64px auto 56px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .intro blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--graphite);
+      line-height: 1.7;
+      border: none;
+    }
+
+    .intro-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ══════════════════════════════════
+       QUIZ
+    ══════════════════════════════════ */
+    .quiz-wrapper {
+      max-width: 680px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+
+    .question-block {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: none;
+      padding: 44px 48px;
+    }
+
+    .question-block:first-child {
+      border-top: 2px solid var(--accent);
+    }
+
+    .q-number {
+      display: block;
+      font-family: 'Water Brush', cursive;
+      font-size: 17px;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .q-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--black);
+      margin-bottom: 30px;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-item input[type="radio"] { display: none; }
+
+    .option-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      background: var(--milk);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-item label:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .option-item input[type="radio"]:checked + label {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .option-item input[type="radio"]:checked + label .opt-marker {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .opt-marker {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.15s ease;
+      margin-top: 1px;
+    }
+
+    .opt-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--graphite);
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════
+       SUBMIT
+    ══════════════════════════════════ */
+    .submit-area {
+      text-align: center;
+      padding: 44px 0 0;
+    }
+
+    .btn-submit {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--black);
+      border: none;
+      padding: 20px 60px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-submit:hover { background: var(--accent); }
+
+    .error-msg {
+      display: none;
+      color: var(--accent);
+      font-size: 12px;
+      margin-top: 14px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .submit-footnote {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ══════════════════════════════════
+       RESULT WRAPPER
+    ══════════════════════════════════ */
+    #result {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Mood Board ── */
+    .mood-board {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 160px 80px;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+
+    .mood-main {
+      grid-row: 1 / 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 32px;
+    }
+
+    .mood-main-label {
+      font-family: 'Water Brush', cursive;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .mood-main-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 28px;
+      line-height: 1.1;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .mood-accent { }
+
+    .mood-type {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .mood-type-sample {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 32px;
+      color: var(--graphite);
+      opacity: 0.4;
+    }
+
+    /* ── Result Header ── */
+    .result-header {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 48px 48px 40px;
+    }
+
+    .result-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .result-profile-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(36px, 7vw, 58px);
+      line-height: 1.05;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .result-profile-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .result-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ── Result Body ── */
+    .result-body {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: none;
+      padding: 40px 48px;
+    }
+
+    .result-rule {
+      height: 1px;
+      background: var(--line);
+      margin: 36px 0;
+    }
+
+    .result-section-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .result-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .result-description {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      line-height: 1.8;
+      color: var(--graphite);
+    }
+
+    /* ── Palette ── */
+    .palette-row {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+
+    .palette-block {
+      flex: 1;
+    }
+
+    .palette-swatch {
+      height: 56px;
+      width: 100%;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .palette-meta {
+      padding: 12px 2px 0;
+    }
+
+    .palette-name {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--black);
+      line-height: 1.2;
+    }
+
+    .palette-hex {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin: 3px 0 5px;
+    }
+
+    .palette-desc {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--graphite);
+      line-height: 1.55;
+    }
+
+    /* ── Fonts ── */
+    .font-row {
+      border: 1px solid var(--line);
+      border-bottom: none;
+      padding: 22px 26px;
+      background: var(--milk);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .font-row:last-child { border-bottom: 1px solid var(--line); }
+
+    .font-sample-text {
+      font-size: 30px;
+      line-height: 1;
+      color: var(--black);
+      min-width: 80px;
+    }
+
+    .font-meta { flex: 1; }
+
+    .font-name-display {
+      font-size: 15px;
+      color: var(--black);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .font-badge {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 2px 7px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .font-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.55;
+      display: block;
+    }
+
+    /* ── Forms ── */
+    .forms-row {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .form-visual {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .form-shape {
+      background: var(--beige);
+      opacity: 0.9;
+    }
+
+    .forms-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--graphite);
+    }
+
+    /* ── Pinterest ── */
+    .pinterest-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--graphite);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+      transition: all 0.15s;
+    }
+
+    .pinterest-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .pinterest-arrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+    }
+
+    /* ══════════════════════════════════
+       CTA
+    ══════════════════════════════════ */
+    .cta-block {
+      background: var(--black);
+      padding: 56px 48px;
+      margin-top: 2px;
+      border: 1px solid #1A1A1A;
+      border-top: none;
+    }
+
+    .cta-eyebrow {
+      font-family: 'Water Brush', cursive;
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .cta-title em { font-style: italic; color: var(--accent); }
+
+    .cta-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.85;
+      max-width: 440px;
+      margin-bottom: 40px;
+    }
+
+    .cta-line { width: 40px; height: 1px; background: rgba(255,255,255,0.12); margin: 32px 0; }
+
+    .cta-contacts { display: flex; flex-direction: column; gap: 14px; }
+
+    .cta-row { display: flex; align-items: baseline; gap: 18px; }
+
+    .cta-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      min-width: 80px;
+    }
+
+    .cta-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .cta-value a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(105,5,15,0.4);
+      padding-bottom: 1px;
+      transition: border-color 0.2s;
+    }
+
+    .cta-value a:hover { border-color: var(--accent); }
+
+    .cta-author {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    .page-footer {
+      text-align: center;
+      padding: 36px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .page-footer a { color: inherit; text-decoration: none; }
+    .page-footer a:hover { color: var(--accent); }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 600px) {
+      .question-block,
+      .result-header,
+      .result-body,
+      .cta-block { padding: 32px 24px; }
+      .mood-board { grid-template-rows: 130px 70px; }
+      .palette-row { flex-wrap: wrap; }
+      .palette-block { min-width: 45%; }
+      .font-row { flex-direction: column; gap: 12px; }
+      .forms-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ COVER ═══════════════ -->
+<header class="cover">
+  <p class="cover-eyebrow">Ірина Парахоняк · Авторський тест</p>
+  <h1 class="cover-title">
+    Мій<br><em>Візуальний</em><br>Код
+  </h1>
+  <div class="cover-rule">
+    <span class="cover-rule-glyph">*</span>
+  </div>
+  <p class="cover-subtitle">Дізнайся, яка візуальна система розкриє твій бренд — і яку емоцію ти транслюєш світу</p>
+</header>
+
+<!-- ═══════════════ INTRO ═══════════════ -->
+<div class="intro">
+  <blockquote>Кожен бренд має свій код — унікальну мову образів, кольорів і форм. Дай відповідь на 6 запитань, і ти дізнаєшся, яка візуальна система найточніше відображає твою суть.</blockquote>
+  <p class="intro-note">6 питань · результат одразу · рекомендації до реалізації</p>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<div class="quiz-wrapper" id="quiz-form">
+
+  <div class="question-block">
+    <span class="q-number">— 01 —</span>
+    <p class="q-text">Яку емоцію ти хочеш викликати у своєї аудиторії?</p>
+    <ul class="options-list">
+      <li class="option-item"><input type="radio" name="q1" id="q1a" value="A"><label for="q1a"><span class="opt-marker">А</span><span class="opt-text">Довіру та впевненість — люди мають знати, що на мене можна покластися</span></label></li>
+      <li class="option-item"><input type="radio" name="q1" id="q1b" value="B"><label for="q1b"><span class="opt-marker">Б</span><span class="opt-text">Енергію та мотивацію — натхнення до змін і дій</span></label></li>
+      <li class="option-item"><input type="radio" name="q1" id="q1c" value="C"><label for="q1c"><span class="opt-marker">В</span><span class="opt-text">Тепло та турботу — відчуття, що їх розуміють і підтримують</span></label></li>
+      <li class="option-item"><input type="radio" name="q1" id="q1d" value="D"><label for="q1d"><span class="opt-marker">Г</span><span class="opt-text">Захоплення та натхнення — ефект краси і глибини</span></label></li>
+      <li class="option-item"><input type="radio" name="q1" id="q1e" value="E"><label for="q1e"><span class="opt-marker">Д</span><span class="opt-text">Легкість та свіжість — простоту і сучасність без зайвого</span></label></li>
+    </ul>
+  </div>
+
+  <div class="question-block">
+    <span class="q-number">— 02 —</span>
+    <p class="q-text">Як би ти описала характер свого бренду?</p>
+    <ul class="options-list">
+      <li class="option-item"><input type="radio" name="q2" id="q2a" value="A"><label for="q2a"><span class="opt-marker">А</span><span class="opt-text">Надійний, структурований, фаховий — я даю чіткість і порядок</span></label></li>
+      <li class="option-item"><input type="radio" name="q2" id="q2b" value="B"><label for="q2b"><span class="opt-marker">Б</span><span class="opt-text">Сміливий, амбітний, рішучий — я іду вперед і веду за собою</span></label></li>
+      <li class="option-item"><input type="radio" name="q2" id="q2c" value="C"><label for="q2c"><span class="opt-marker">В</span><span class="opt-text">Теплий, щирий, близький — я поряд, і мені важливо кожне</span></label></li>
+      <li class="option-item"><input type="radio" name="q2" id="q2d" value="D"><label for="q2d"><span class="opt-marker">Г</span><span class="opt-text">Творчий, авторський, нестандартний — я несу власний погляд на світ</span></label></li>
+      <li class="option-item"><input type="radio" name="q2" id="q2e" value="E"><label for="q2e"><span class="opt-marker">Д</span><span class="opt-text">Сучасний, мінімалістичний, чіткий — я ціную простоту і суть</span></label></li>
+    </ul>
+  </div>
+
+  <div class="question-block">
+    <span class="q-number">— 03 —</span>
+    <p class="q-text">Хто твоя ключова аудиторія?</p>
+    <ul class="options-list">
+      <li class="option-item"><input type="radio" name="q3" id="q3a" value="A"><label for="q3a"><span class="opt-marker">А</span><span class="opt-text">Дорослі, освічені — цінують якість, статус і глибину</span></label></li>
+      <li class="option-item"><input type="radio" name="q3" id="q3b" value="B"><label for="q3b"><span class="opt-marker">Б</span><span class="opt-text">Підприємці та лідери — орієнтовані на ріст і результат</span></label></li>
+      <li class="option-item"><input type="radio" name="q3" id="q3c" value="C"><label for="q3c"><span class="opt-marker">В</span><span class="opt-text">Жінки, що розвиваються — шукають підтримки, живих стосунків, трансформації</span></label></li>
+      <li class="option-item"><input type="radio" name="q3" id="q3d" value="D"><label for="q3d"><span class="opt-marker">Г</span><span class="opt-text">Люди зі смаком — цінують унікальне, авторське, нестандартне</span></label></li>
+      <li class="option-item"><input type="radio" name="q3" id="q3e" value="E"><label for="q3e"><span class="opt-marker">Д</span><span class="opt-text">Молода, відкрита аудиторія — цінує свіжість, зручність, актуальність</span></label></li>
+    </ul>
+  </div>
+
+  <div class="question-block">
+    <span class="q-number">— 04 —</span>
+    <p class="q-text">Твій продукт або послуга — це насамперед...</p>
+    <ul class="options-list">
+      <li class="option-item"><input type="radio" name="q4" id="q4a" value="A"><label for="q4a"><span class="opt-marker">А</span><span class="opt-text">Вирішення конкретної задачі — результат, чіткість, ефективність</span></label></li>
+      <li class="option-item"><input type="radio" name="q4" id="q4b" value="B"><label for="q4b"><span class="opt-marker">Б</span><span class="opt-text">Трансформація і зростання — людина стає іншою після</span></label></li>
+      <li class="option-item"><input type="radio" name="q4" id="q4c" value="C"><label for="q4c"><span class="opt-marker">В</span><span class="opt-text">Підтримка і спільнота — тепло, безпека, відчуття "ти не одна"</span></label></li>
+      <li class="option-item"><input type="radio" name="q4" id="q4d" value="D"><label for="q4d"><span class="opt-marker">Г</span><span class="opt-text">Естетичний досвід — краса, атмосфера, емоційна цінність</span></label></li>
+      <li class="option-item"><input type="radio" name="q4" id="q4e" value="E"><label for="q4e"><span class="opt-marker">Д</span><span class="opt-text">Простота і зручність — без зайвого, точно те, що треба</span></label></li>
+    </ul>
+  </div>
+
+  <div class="question-block">
+    <span class="q-number">— 05 —</span>
+    <p class="q-text">Яка візуальна естетика тобі найближча?</p>
+    <ul class="options-list">
+      <li class="option-item"><input type="radio" name="q5" id="q5a" value="A"><label for="q5a"><span class="opt-marker">А</span><span class="opt-text">Класика і золото — чіткі пропорції, стриманість, благородство</span></label></li>
+      <li class="option-item"><input type="radio" name="q5" id="q5b" value="B"><label for="q5b"><span class="opt-marker">Б</span><span class="opt-text">Контраст і сила — впевнені форми, насичені кольори, виразність</span></label></li>
+      <li class="option-item"><input type="radio" name="q5" id="q5c" value="C"><label for="q5c"><span class="opt-marker">В</span><span class="opt-text">Натуральність і тепло — земляні тони, органіка, жива текстура</span></label></li>
+      <li class="option-item"><input type="radio" name="q5" id="q5d" value="D"><label for="q5d"><span class="opt-marker">Г</span><span class="opt-text">Артистизм і глибина — неочевидні поєднання, образність, авторський штрих</span></label></li>
+      <li class="option-item"><input type="radio" name="q5" id="q5e" value="E"><label for="q5e"><span class="opt-marker">Д</span><span class="opt-text">Мінімалізм і повітря — пастель, чисті поверхні, тиша в дизайні</span></label></li>
+    </ul>
+  </div>
+
+  <div class="question-block">
+    <span class="q-number">— 06 —</span>
+    <p class="q-text">Яким стилем ти спілкуєшся з аудиторією?</p>
+    <ul class="options-list">
+      <li class="option-item"><input type="radio" name="q6" id="q6a" value="A"><label for="q6a"><span class="opt-marker">А</span><span class="opt-text">Авторитетно, з позиції експерта — я знаю, і мені довіряють</span></label></li>
+      <li class="option-item"><input type="radio" name="q6" id="q6b" value="B"><label for="q6b"><span class="opt-marker">Б</span><span class="opt-text">Впевнено, з викликом — я провокую думати і змінюватися</span></label></li>
+      <li class="option-item"><input type="radio" name="q6" id="q6c" value="C"><label for="q6c"><span class="opt-marker">В</span><span class="opt-text">Тепло, як наставник або подруга — щиро, з серцем</span></label></li>
+      <li class="option-item"><input type="radio" name="q6" id="q6d" value="D"><label for="q6d"><span class="opt-marker">Г</span><span class="opt-text">Образно, через метафори — я відкриваю нові смисли і глибину</span></label></li>
+      <li class="option-item"><input type="radio" name="q6" id="q6e" value="E"><label for="q6e"><span class="opt-marker">Д</span><span class="opt-text">Легко і просто — без пафосу, зрозуміло і по суті</span></label></li>
+    </ul>
+  </div>
+
+  <div class="submit-area">
+    <button class="btn-submit" onclick="calculateResult()">Дізнатися мій візуальний код</button>
+    <p class="error-msg" id="error-msg">Будь ласка, дай відповідь на всі 6 запитань</p>
+    <p class="submit-footnote">Результат формується автоматично після останнього питання</p>
+  </div>
+</div>
+
+<!-- ═══════════════ RESULT ═══════════════ -->
+<div id="result"></div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="page-footer">
+  © Ірина Парахоняк · <a href="https://www.instagram.com/iryna.parakhoniak" target="_blank">@iryna.parakhoniak</a>
+</footer>
+
+<script>
+const profiles = {
+
+  A: {
+    nameHTML: 'Класична<br><em>Авторитетність</em>',
+    tagline: 'Ти — бренд, якому довіряють.',
+    mood: { bg1: '#1C2B4A', bg2: '#C9A84C', bg3: '#F5EFE0', label: 'Visual Mood', text: 'Класика\nта статус' },
+    description: 'Твоя візуальна система говорить мовою статусу і надійності. Вона не кричить — вона переконує. Глибина, порядок і точна деталь формують образ експерта, до якого звертаються. Це естетика дорогих журналів, преміальних офісів і видань, де кожен міліметр виважений. Твій бренд — це фундамент, на який можна спиратися.',
+    colors: [
+      { hex: '#1C2B4A', name: 'Сапфірова ніч', desc: 'Основний фон або тло заголовків. Несе авторитет, глибину, стабільність. Читається як "я тут надовго".' },
+      { hex: '#C9A84C', name: 'Матове золото', desc: 'Акцентний колір. Маленька доза — великий ефект. Для кнопок, ліній, іконок.' },
+      { hex: '#F5EFE0', name: 'Слонова кістка', desc: 'Фон основного контенту. Статусніший за білий, тепліший за сірий.' },
+      { hex: '#8A7B6E', name: 'Димчатий мокко', desc: 'Нейтральний текст і підписи. М\'який, без агресії чорного.' },
+    ],
+    fonts: [
+      { family: "'Cormorant Garamond', serif", weight: '300', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Cormorant Garamond', badges: ['Кирилиця ✓', 'Заголовки'], desc: 'Витончений serif із тонкими штрихами. Читається як спадщина і глибина.' },
+      { family: "'Playfair Display', serif", weight: '400', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Playfair Display', badges: ['Кирилиця ✓', 'Підзаголовки'], desc: 'Контрастні штрихи, виражений характер. Ідеально для виносних цитат і великих заголовків.' },
+      { family: "'Inter', sans-serif", weight: '300', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Inter', badges: ['Кирилиця ✓', 'Основний текст'], desc: 'Нейтральний, читабельний, сучасний. Не перетягує увагу — дає говорити змісту.' },
+    ],
+    forms: 'Прямокутник і квадрат. Рівні пропорції та чіткі кути — стабільність, структура, контроль. Горизонтальні лінії-розділювачі. Симетричні макети.',
+    formShapes: [
+      { width: '40px', height: '40px', radius: '0' },
+      { width: '60px', height: '40px', radius: '0' },
+    ],
+    pinterest: 'https://www.pinterest.com/search/pins/?q=luxury+editorial+brand+identity+navy+gold+serif',
+    pinterestLabel: 'Luxury editorial brand identity — navy, gold, serif',
+  },
+
+  B: {
+    nameHTML: 'Сміливий<br><em>Лідер</em>',
+    tagline: 'Ти — бренд, що веде за собою.',
+    mood: { bg1: '#111111', bg2: '#8B1A1A', bg3: '#F0EEEA', label: 'Visual Mood', text: 'Сила\nта рух' },
+    description: 'Твоя візуальна система сповнена енергії і впевненості. Вона не просить уваги — вона її привертає. Контраст, динаміка і впевнені форми відображають бренд, який іде першим. Думай: Vogue у чорно-білому, суворий luxury, чіткий маніфест. Ти задаєш вектор — аудиторія слідує.',
+    colors: [
+      { hex: '#111111', name: 'Чистий чорний', desc: 'Основа. Максимальна впевненість. Чорний не сперечається — він заявляє.' },
+      { hex: '#8B1A1A', name: 'Темний рубін', desc: 'Акцент пристрасті та лідерства. Мінімально, але точно — на кнопці, лінії, заголовку.' },
+      { hex: '#1E3A2F', name: 'Темний смарагд', desc: 'Альтернативний акцент. Глибина, ріст, амбіція. Для фонових блоків.' },
+      { hex: '#F0EEEA', name: 'Льон', desc: 'Дихаючий фон. Не холодний білий, а теплий нейтраль — дає перепочити оку.' },
+    ],
+    fonts: [
+      { family: "'Montserrat', sans-serif", weight: '700', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Montserrat Bold', badges: ['Кирилиця ✓', 'Заголовки'], desc: 'Геометричний гротеск із силою. Великі заголовки — максимальна виразність.' },
+      { family: "'Raleway', sans-serif", weight: '700', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Raleway ExtraBold', badges: ['Кирилиця ✓', 'Акценти'], desc: 'Елегантний і впевнений. Тонкі деталі букви при великому кеглі — статусно.' },
+      { family: "'Inter', sans-serif", weight: '400', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Inter Regular', badges: ['Кирилиця ✓', 'Основний текст'], desc: 'Чіткий, нейтральний. Контрастує з жирними заголовками — дає ритм сторінці.' },
+    ],
+    forms: 'Трикутник і гострі кути. Динамічні, спрямовані вперед форми. Асиметричні блоки, діагональні акценти. Контрастне чергування темних і світлих секцій.',
+    formShapes: [
+      { width: '0', height: '0', triangle: true },
+      { width: '40px', height: '40px', radius: '0', transform: 'rotate(45deg)' },
+    ],
+    pinterest: 'https://www.pinterest.com/search/pins/?q=bold+black+brand+identity+editorial+powerful',
+    pinterestLabel: 'Bold black brand identity — editorial, powerful',
+  },
+
+  C: {
+    nameHTML: 'Тепла<br><em>Експертність</em>',
+    tagline: 'Ти — бренд, що зігріває.',
+    mood: { bg1: '#8A4A35', bg2: '#C8A882', bg3: '#F2EDE5', label: 'Visual Mood', text: 'Тепло\nта довіра' },
+    description: 'Твоя візуальна система оповита теплом і щирістю. Вона не тисне — вона обіймає. М\'які земляні тони, органічні форми і живі деталі формують образ людини, якій довіряють саме тому, що вона близька. Естетика Kinfolk: стіл із кавою, вранішнє світло, натуральні матеріали. Твій бренд — це безпека і трансформація одночасно.',
+    colors: [
+      { hex: '#8A4A35', name: 'Теракота', desc: 'Домінантний теплий тон. Земля, натуральність, жіноча сила. Для заголовків або великих блоків.' },
+      { hex: '#C8A882', name: 'Карамель', desc: 'М\'який перехідний тон. Фони, картки, рамки — додає тепло без кричливості.' },
+      { hex: '#6B8F71', name: 'Шавлія', desc: 'Природній контраст. Баланс і спокій. Використовуй як акцент або для ботанічних деталей.' },
+      { hex: '#F2EDE5', name: 'Вершки', desc: 'Фоновий тон. Теплий і м\'який, без стерильності білого.' },
+    ],
+    fonts: [
+      { family: "'Lora', serif", weight: '400', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Lora', badges: ['Кирилиця ✓', 'Заголовки'], desc: 'М\'який serif із живими засічками. Читається тепло і особисто — ніби лист від подруги.' },
+      { family: "'Marck Script', cursive", weight: '400', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Marck Script', badges: ['Кирилиця ✓', 'Акцентний'], desc: 'Єдиний рукописний шрифт Google Fonts з повною кирилицею. Для лого, цитат, підписів.' },
+      { family: "'Inter', sans-serif", weight: '300', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Inter Light', badges: ['Кирилиця ✓', 'Основний текст'], desc: 'Легкий і читабельний. Не перебиває теплу естетику, тримає сучасність.' },
+    ],
+    forms: 'Коло і плавні органічні криві. М\'які заокруглення кутів. Форми, що нагадують природу: листя, камінці, краплі. Асиметрична, але врівноважена композиція.',
+    formShapes: [
+      { width: '44px', height: '44px', radius: '50%' },
+      { width: '44px', height: '36px', radius: '50% 50% 50% 50% / 60% 60% 40% 40%' },
+    ],
+    pinterest: 'https://www.pinterest.com/search/pins/?q=warm+organic+brand+identity+terracotta+kinfolk',
+    pinterestLabel: 'Warm organic brand identity — terracotta, Kinfolk aesthetic',
+  },
+
+  D: {
+    nameHTML: 'Творча<br><em>Унікальність</em>',
+    tagline: 'Ти — бренд зі своїм почерком.',
+    mood: { bg1: '#1B3A6B', bg2: '#7A5C1E', bg3: '#F4F0E8', label: 'Visual Mood', text: 'Образ\nта глибина' },
+    description: 'Твоя візуальна система — це авторська мова. Несподівані поєднання, образність і впізнаваний естетичний код роблять тебе брендом, якого не сплутаєш ні з ким. Думай: арт-видання, галерея, авторська фотографія. Ти не вписуєшся в рамки — ти створюєш власні. Кожен елемент твого бренду несе сенс.',
+    colors: [
+      { hex: '#1B3A6B', name: 'Глибокий сапфір', desc: 'Домінантний фоновий тон. Інтелект, глибина, таємниця. Для ключових заголовних блоків.' },
+      { hex: '#7A5C1E', name: 'Бронзова охра', desc: 'Акцент із характером. Не золото, але — дорожче. Патина, антикварність, авторство.' },
+      { hex: '#4A2040', name: 'Сливовий', desc: 'Несподіваний акцент. Артистизм, духовність, унікальність. Для деталей і рамок.' },
+      { hex: '#F4F0E8', name: 'Пергамент', desc: 'Фон. Теплий, трохи вінтажний — підкреслює глибину ювелірних тонів поруч.' },
+    ],
+    fonts: [
+      { family: "'Philosopher', serif", weight: '400', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Philosopher', badges: ['Кирилиця ✓', 'Заголовки'], desc: 'Вишуканий serif із характером. Трохи нестандартний — ідеально для авторського бренду.' },
+      { family: "'Cormorant Garamond', serif", weight: '300', fontStyle: 'italic', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Cormorant Garamond Italic', badges: ['Кирилиця ✓', 'Цитати'], desc: 'У курсивному накресленні — майже каліграфічний. Для підписів, виносних цитат, деталей.' },
+      { family: "'Raleway', sans-serif", weight: '300', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Raleway Light', badges: ['Кирилиця ✓', 'Основний текст'], desc: 'Елегантний гротеск. Тонкий, витончений — не сперечається з образними заголовками.' },
+    ],
+    forms: 'Абстрактні та асиметричні форми. Нестандартні зрізи, накладання елементів, вільна сітка. Поєднання органічного і геометричного. Кожна форма — знак, кожен елемент — навмисний.',
+    formShapes: [
+      { width: '40px', height: '56px', radius: '50% 0 50% 50%' },
+      { width: '40px', height: '40px', radius: '50% 0 50% 0' },
+    ],
+    pinterest: 'https://www.pinterest.com/search/pins/?q=editorial+creative+brand+identity+jewel+tones+artistic',
+    pinterestLabel: 'Editorial creative brand identity — jewel tones, artistic',
+  },
+
+  E: {
+    nameHTML: 'Свіжа<br><em>Сучасність</em>',
+    tagline: 'Ти — бренд нового покоління.',
+    mood: { bg1: '#7A8FA0', bg2: '#C5B8D4', bg3: '#FBF8F4', label: 'Visual Mood', text: 'Свіжість\nта повітря' },
+    description: 'Твоя візуальна система дихає легкістю і простором. Вона не перевантажує — вона веде через чистоту й ясність. Пастельна гама, м\'які форми і сучасна типографіка створюють образ бренду, який іде в ногу з часом без зусиль. Думай: мінімалістичний скандинавський дизайн, lifestyle-бренди нового покоління.',
+    colors: [
+      { hex: '#7A8FA0', name: 'Туманний блакит', desc: 'Домінантний тон. Спокій, сучасність, простір. Для великих блоків і заголовків.' },
+      { hex: '#C5B8D4', name: 'Лаванда пастель', desc: 'Акцентний тон. Ніжність, жіночність, трендовість. Для кнопок і рамок.' },
+      { hex: '#C4D4C4', name: 'М\'ята', desc: 'Природній баланс. Свіжість, екологічність. Для ілюстративних вставок і фонів.' },
+      { hex: '#FBF8F4', name: 'Хмарне молоко', desc: 'Основний фон. Тепліший за білий — не стерильний, а комфортний.' },
+    ],
+    fonts: [
+      { family: "'Nunito', sans-serif", weight: '300', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Nunito Light', badges: ['Кирилиця ✓', 'Заголовки'], desc: 'М\'який гротеск із заокругленими кутами букв. Сучасний, friendly, без гостроти.' },
+      { family: "'Raleway', sans-serif", weight: '300', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Raleway Light', badges: ['Кирилиця ✓', 'Підзаголовки'], desc: 'Витончений і мінімалістичний. Тонкі штрихи дають відчуття повітряності.' },
+      { family: "'Inter', sans-serif", weight: '300', sampleUA: 'Аа', sampleEN: 'Aa', name: 'Inter Light', badges: ['Кирилиця ✓', 'Основний текст'], desc: 'Нейтральний і сучасний. Ідеальна пара до будь-якого з пастельних заголовних шрифтів.' },
+    ],
+    forms: 'М\'які заокруглені прямокутники (великий border-radius), кола і крапельні форми. Без гострих кутів. Легкі тіні замість жорстких рамок. Baggy, повітряна сітка.',
+    formShapes: [
+      { width: '44px', height: '44px', radius: '50%' },
+      { width: '60px', height: '40px', radius: '20px' },
+    ],
+    pinterest: 'https://www.pinterest.com/search/pins/?q=minimal+pastel+modern+brand+identity+lifestyle',
+    pinterestLabel: 'Minimal pastel brand identity — modern lifestyle',
+  },
+};
+
+function calculateResult() {
+  const qs = ['q1','q2','q3','q4','q5','q6'];
+  const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+  let allAnswered = true;
+
+  qs.forEach(q => {
+    const ans = document.querySelector(`input[name="${q}"]:checked`);
+    if (!ans) { allAnswered = false; }
+    else { scores[ans.value]++; }
+  });
+
+  const err = document.getElementById('error-msg');
+  if (!allAnswered) { err.style.display = 'block'; return; }
+  err.style.display = 'none';
+
+  let dominant = 'A', max = 0;
+  for (const k in scores) { if (scores[k] > max) { max = scores[k]; dominant = k; } }
+
+  renderResult(profiles[dominant]);
+}
+
+function renderResult(p) {
+  const r = document.getElementById('result');
+
+  /* — Mood Board — */
+  const moodHTML = `
+    <div class="mood-board">
+      <div class="mood-main" style="background:${p.mood.bg1}">
+        <span class="mood-main-label">${p.mood.label}</span>
+        <span class="mood-main-text">${p.mood.text.replace('\n','<br>')}</span>
+      </div>
+      <div class="mood-accent" style="background:${p.mood.bg2}"></div>
+      <div class="mood-type" style="background:${p.mood.bg3}">
+        <span class="mood-type-sample" style="font-family:${p.fonts[0].family}; font-weight:${p.fonts[0].weight}; font-size:36px; color:${p.mood.bg1}; opacity:0.5;">Аа</span>
+      </div>
+    </div>`;
+
+  /* — Palette — */
+  let paletteHTML = '<div class="palette-row">';
+  p.colors.forEach(c => {
+    paletteHTML += `
+      <div class="palette-block">
+        <div class="palette-swatch" style="background:${c.hex}"></div>
+        <div class="palette-meta">
+          <span class="palette-name">${c.name}</span>
+          <span class="palette-hex">${c.hex}</span>
+          <span class="palette-desc">${c.desc}</span>
+        </div>
+      </div>`;
+  });
+  paletteHTML += '</div>';
+
+  /* — Fonts — */
+  let fontsHTML = '';
+  p.fonts.forEach(f => {
+    const badges = f.badges.map(b => `<span class="font-badge">${b}</span>`).join('');
+    const style = `font-family:${f.family}; font-weight:${f.weight};${f.fontStyle ? ' font-style:'+f.fontStyle+';' : ''}`;
+    fontsHTML += `
+      <div class="font-row">
+        <div class="font-sample-text" style="${style}">${f.sampleUA} ${f.sampleEN}</div>
+        <div class="font-meta">
+          <span class="font-name-display" style="${style}">${f.name}</span>
+          <div>${badges}</div>
+          <span class="font-desc">${f.desc}</span>
+        </div>
+      </div>`;
+  });
+
+  /* — Forms — */
+  let shapesHTML = '<div class="form-visual">';
+  p.formShapes.forEach(s => {
+    if (s.triangle) {
+      shapesHTML += `<div style="width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:40px solid var(--beige);"></div>`;
+    } else {
+      shapesHTML += `<div style="width:${s.width};height:${s.height};border-radius:${s.radius};background:var(--beige);${s.transform ? 'transform:'+s.transform+';' : ''}"></div>`;
+    }
+  });
+  shapesHTML += '</div>';
+
+  r.innerHTML = `
+    ${moodHTML}
+
+    <div class="result-header">
+      <p class="result-eyebrow">Твій Візуальний Код</p>
+      <h2 class="result-profile-name">${p.nameHTML}</h2>
+      <p class="result-tagline">${p.tagline}</p>
+    </div>
+
+    <div class="result-body">
+
+      <p class="result-section-title">Опис стилю</p>
+      <p class="result-description">${p.description}</p>
+
+      <div class="result-rule"></div>
+
+      <p class="result-section-title">Кольорова палітра</p>
+      ${paletteHTML}
+
+      <div class="result-rule"></div>
+
+      <p class="result-section-title">Шрифти з підтримкою кирилиці</p>
+      ${fontsHTML}
+
+      <div class="result-rule"></div>
+
+      <p class="result-section-title">Форми та композиція</p>
+      <div class="forms-row">
+        ${shapesHTML}
+        <p class="forms-text">${p.forms}</p>
+      </div>
+
+      <div class="result-rule"></div>
+
+      <p class="result-section-title">Референси стилю</p>
+      <a href="${p.pinterest}" target="_blank" class="pinterest-link">
+        <span class="pinterest-arrow">↗</span>
+        Pinterest: ${p.pinterestLabel}
+      </a>
+
+    </div>
+
+    <div class="cta-block">
+      <span class="cta-eyebrow">Next step</span>
+      <h3 class="cta-title">Твій код знайдено.<br><em>Час втілити його в життя.</em></h3>
+      <p class="cta-text">Тест дає напрямок — реалізація потребує досвіду і точності. Я допоможу створити цілісну візуальну систему, яка буде справді твоєю: від концепції до кожного елемента бренду.</p>
+      <div class="cta-contacts">
+        <div class="cta-row">
+          <span class="cta-label">Авторка</span>
+          <span class="cta-value">Ірина Парахоняк</span>
+        </div>
+        <div class="cta-row">
+          <span class="cta-label">Instagram</span>
+          <span class="cta-value"><a href="https://www.instagram.com/iryna.parakhoniak" target="_blank">@iryna.parakhoniak</a></span>
+        </div>
+        <div class="cta-row">
+          <span class="cta-label">Телефон</span>
+          <span class="cta-value"><a href="tel:+380680361684">+38 068 036 16 84</a></span>
+        </div>
+      </div>
+      <div class="cta-line"></div>
+      <p class="cta-author">Авторка емоційних візуальних систем · 10+ років у дизайні</p>
+    </div>
+  `;
+
+  document.getElementById('quiz-form').style.display = 'none';
+  r.style.display = 'block';
+  r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+
+</body></html>
